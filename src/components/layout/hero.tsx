@@ -68,7 +68,7 @@ export function Hero({ backgroundImageUrl, backgroundImageLabel }: HeroProps) {
           {/* Main title */}
           <motion.h1
             variants={item}
-            className="text-4xl font-bold leading-tight text-white drop-shadow-lg sm:text-5xl md:text-6xl lg:text-7xl"
+            className="text-4xl font-bold leading-tight text-white drop-shadow-md sm:text-5xl md:text-6xl lg:text-7xl"
           >
             {t("title")}
           </motion.h1>
