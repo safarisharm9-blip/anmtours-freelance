@@ -42,11 +42,11 @@ export function Hero({ backgroundImageUrl, backgroundImageLabel }: HeroProps) {
           className="object-cover"
           priority
           fetchPriority="high"
-          quality={85}
+          quality={100}
+          unoptimized
           sizes="100vw"
         />
-        {/* Dark overlay for text readability */}
-        <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-[1px]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/20" />
       </div>
 
       {/* Content */}
@@ -97,7 +97,7 @@ export function Hero({ backgroundImageUrl, backgroundImageLabel }: HeroProps) {
               variant="secondary"
               size="lg"
               asChild
-              className="rounded-xl border border-white/20 bg-white/10 px-8 font-semibold text-white backdrop-blur-sm hover:bg-white/20"
+              className="rounded-xl border border-white/20 bg-white/10 px-8 font-semibold text-white hover:bg-white/20"
             >
               <Link href="/contact">{t("secondary")}</Link>
             </Button>
