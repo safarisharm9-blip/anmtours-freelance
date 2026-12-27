@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { formatGBP } from "@/lib/currency";
 import {
   Select,
   SelectContent,
@@ -91,7 +92,7 @@ const EMPTY_FORM: InvoiceForm = {
   customerAddress: "",
   travelDate: "",
   items: [{ description: "", quantity: 1, unitPrice: 0 }],
-  currency: "USD",
+  currency: "GBP",
   discountAmount: 0,
   taxRate: 0,
   amountPaid: 0,
@@ -151,7 +152,7 @@ export function AdminManualInvoices({ invoices }: { invoices: ManualInvoiceView[
       customerAddress: invoice.customerAddress ?? "",
       travelDate: invoice.travelDate ? toDateInput(invoice.travelDate) : "",
       items: invoice.items.map(({ description, quantity, unitPrice }) => ({ description, quantity, unitPrice })),
-      currency: invoice.currency,
+      currency: "GBP",
       discountAmount: invoice.discountAmount,
       taxRate: invoice.taxRate,
       amountPaid: invoice.amountPaid,
@@ -427,15 +428,7 @@ export function AdminManualInvoices({ invoices }: { invoices: ManualInvoiceView[
             <section className="grid gap-6 border-t pt-5 md:grid-cols-2">
               <div className="grid content-start gap-4 sm:grid-cols-2">
                 <Field label={t("fields.currency")}>
-                  <Select value={form.currency} onValueChange={(currency) => setForm({ ...form, currency })}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="USD">USD</SelectItem>
-                      <SelectItem value="EUR">EUR</SelectItem>
-                      <SelectItem value="EGP">EGP</SelectItem>
-                      <SelectItem value="GBP">GBP</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <p className="rounded-md border px-3 py-2 text-sm">GBP (£)</p>
                 </Field>
                 <Field label={t("fields.paymentMethod")}>
                   <Select value={form.paymentMethod} onValueChange={(paymentMethod) => setForm({ ...form, paymentMethod })}>
@@ -556,8 +549,8 @@ function numberValue(value: string) {
   return Number.isFinite(number) ? number : 0;
 }
 
-function formatMoney(amount: number, currency: string, locale: string) {
-  return new Intl.NumberFormat(locale, { style: "currency", currency }).format(amount);
+function formatMoney(amount: number, _currency: string, locale: string) {
+  return formatGBP(amount, locale);
 }
 
 function formatDate(value: Date | string, locale: string) {

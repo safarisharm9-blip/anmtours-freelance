@@ -4,6 +4,7 @@ import { useState } from "react";
 import { format } from "date-fns";
 import { Link, useRouter } from "@/i18n/navigation";
 import { Calendar, Package, Trash2 } from "lucide-react";
+import { formatGBP } from "@/lib/currency";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 type Booking = {
@@ -130,7 +131,7 @@ export function AdminBookings({ bookings }: AdminBookingsProps) {
                         `, ${booking.children} child${booking.children !== 1 ? "ren" : ""}`}
                     </td>
                     <td className="py-3 px-4 font-medium">
-                      {booking.currency ?? "USD"} {booking.total.toLocaleString()}
+                      {formatGBP(booking.total)}
                     </td>
                     <td className="py-3 px-4">
                       <div className="space-y-1">

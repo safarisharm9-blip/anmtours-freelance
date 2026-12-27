@@ -340,7 +340,7 @@ export function EditServiceForm({ serviceId }: EditServiceFormProps) {
                 name="priceAdult"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Price (Adult)</FormLabel>
+                    <FormLabel>Price (Adult, GBP £)</FormLabel>
                     <FormControl>
                       <Input
                         type="number"
@@ -358,7 +358,7 @@ export function EditServiceForm({ serviceId }: EditServiceFormProps) {
                 name="priceKids"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Price (Kids)</FormLabel>
+                    <FormLabel>Price (Kids, GBP £)</FormLabel>
                     <FormControl>
                       <Input
                         type="number"

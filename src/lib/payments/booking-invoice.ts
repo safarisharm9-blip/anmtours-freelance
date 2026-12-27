@@ -193,11 +193,8 @@ function getServiceTitle(details: unknown) {
   return english?.title ?? fallback?.title;
 }
 
-function formatMoney(amount: number, currency: string) {
-  return new Intl.NumberFormat("en", {
-    style: "currency",
-    currency: currency || "USD",
-  }).format(amount);
+function formatMoney(amount: number, _currency: string) {
+  return `£${new Intl.NumberFormat("en-GB", { maximumFractionDigits: 2 }).format(amount)}`;
 }
 
 function formatDate(date: Date) {

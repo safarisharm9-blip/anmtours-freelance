@@ -16,6 +16,7 @@ import { AdminBookings } from "./admin-bookings";
 import { AdminReviews } from "./admin-reviews";
 import { AdminHomepageSettings } from "./admin-homepage-settings";
 import { AdminManualInvoices, type ManualInvoiceView } from "./admin-manual-invoices";
+import { formatGBP } from "@/lib/currency";
 
 type User = {
   id: string;
@@ -276,10 +277,10 @@ export function AdminDashboard({
                     <tr key={service.id} className="border-b last:border-0">
                       <td className="py-3 px-4 font-medium">{service.title}</td>
                       <td className="py-3 px-4">
-                        ${service.priceAdult}
+                        {formatGBP(service.priceAdult)}
                         {service.priceKids > 0 && (
                           <span className="text-muted-foreground text-xs ml-1">
-                            / ${service.priceKids} kids
+                            / {formatGBP(service.priceKids)} kids
                           </span>
                         )}
                       </td>

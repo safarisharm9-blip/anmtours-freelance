@@ -11,6 +11,7 @@ import type {
 import { SITE_CONFIG } from "@/config/site";
 import { sendEmail } from "@/lib/email/resend";
 import { prisma } from "@/lib/prisma";
+import { formatGBP } from "@/lib/currency";
 
 const INVOICE_SEND_LOCK_MS = 10 * 60 * 1000;
 const INVOICE_LOGO = readFileSync(join(process.cwd(), "public", "logo.jpeg"));
@@ -22,7 +23,7 @@ export const manualInvoiceInputSchema = z.object({
   customerPhone: z.string().trim().max(50).optional().default(""),
   customerAddress: z.string().trim().max(500).optional().default(""),
   travelDate: z.string().trim().optional().nullable(),
-  currency: z.string().trim().toUpperCase().regex(/^[A-Z]{3}$/),
+  currency: z.literal("GBP"),
   items: z.array(z.object({
     description: z.string().trim().min(1).max(300),
     quantity: z.coerce.number().finite().positive().max(10_000),
@@ -373,8 +374,8 @@ function parseOptionalDate(value?: string | null) {
   return date;
 }
 
-export function formatMoney(amount: number, currency: string) {
-  return new Intl.NumberFormat("en", { style: "currency", currency }).format(amount);
+export function formatMoney(amount: number, _currency: string) {
+  return `£${new Intl.NumberFormat("en-GB", { maximumFractionDigits: 2 }).format(amount)}`;
 }
 
 function formatDate(date: Date) {

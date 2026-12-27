@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { prisma } from "@/lib/prisma";
 import { getServiceDetailForLocale } from "@/lib/services";
+import { formatGBP } from "@/lib/currency";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -111,10 +112,7 @@ export default async function ProfilePage({ params }: Props) {
                     <InfoItem
                       icon={<CreditCard className="size-4" />}
                       label="Total"
-                      value={new Intl.NumberFormat(locale, {
-                        style: "currency",
-                        currency: booking.currency,
-                      }).format(booking.total)}
+                      value={formatGBP(booking.total, locale)}
                     />
                     <InfoItem
                       icon={<MapPin className="size-4" />}

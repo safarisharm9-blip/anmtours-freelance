@@ -23,6 +23,7 @@ import {
 import { getServiceDetailForLocale } from "@/lib/services";
 import { Pagination } from "@/components/ui/pagination";
 import { SERVICE_LOCATION_OPTIONS } from "@/lib/service-location";
+import { formatGBP } from "@/lib/currency";
 
 /** Number of service cards shown per page */
 const ITEMS_PER_PAGE = 10;
@@ -383,7 +384,7 @@ export function DestinationsContent({
                   <div className="space-y-3">
                     <div>
                       <label className="mb-1 block text-xs text-muted-foreground">
-                        {minPriceLabel} ($)
+                        {minPriceLabel} (£)
                       </label>
                       <Input
                         type="number"
@@ -396,7 +397,7 @@ export function DestinationsContent({
                     </div>
                     <div>
                       <label className="mb-1 block text-xs text-muted-foreground">
-                        {maxPriceLabel} ($)
+                        {maxPriceLabel} (£)
                       </label>
                       <Input
                         type="number"
@@ -490,7 +491,7 @@ export function DestinationsContent({
                     <div className="mt-4 flex items-end justify-between gap-2">
                       <div>
                         <span className="text-xl font-bold">
-                          ${Math.round(service.priceAdult)}
+                          {formatGBP(service.priceAdult, locale)}
                         </span>
                         <span className="ml-1 text-sm text-muted-foreground">
                           /{fromLabel}
