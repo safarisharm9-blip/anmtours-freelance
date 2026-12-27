@@ -96,12 +96,20 @@ export async function POST(request: Request) {
       );
     }
 
+    const usdQuote = await getUsdQuote(totalNum);
+    if (!usdQuote) {
+      return NextResponse.json(
+        { error: "Unable to retrieve the current USD exchange rate. Please try again." },
+        { status: 503 }
+      );
+    }
+
     const data: Parameters<typeof prisma.booking.create>[0]["data"] = {
       date: dateObj,
       adults: adultsNum,
       children: childrenNum,
       total: totalNum,
-      currency: "USD",
+      currency: "GBP",
       bookingStatus: "PENDING_PAYMENT",
       paymentStatus: "PENDING",
       paymentProvider: "MPGS",
@@ -137,7 +145,7 @@ export async function POST(request: Request) {
     try {
       const checkout = await initiateMpgsCheckout({
         orderId,
-        amount: totalNum,
+        amount: usdQuote.amount,
         currency: "USD",
         description: `ANM Tours booking: ${serviceTitle}`,
         returnUrl,
@@ -161,6 +169,10 @@ export async function POST(request: Request) {
         orderId,
         sessionId: checkout.sessionId,
         checkoutScriptUrl: getMpgsCheckoutScriptUrl(),
+        paymentCurrency: "USD",
+        displayAmountGBP: totalNum,
+        paymentAmount: usdQuote.amount,
+        exchangeRate: usdQuote.rate,
       });
     } catch (paymentError) {
       await prisma.booking.update({
@@ -190,6 +202,24 @@ export async function POST(request: Request) {
       { error: "Failed to create booking" },
       { status: 500 }
     );
+  }
+}
+
+async function getUsdQuote(gbpAmount: number) {
+  try {
+    const response = await fetch("https://api.frankfurter.app/latest?from=GBP&to=USD", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) return null;
+
+    const data = (await response.json()) as { rates?: { USD?: number } };
+    const rate = data.rates?.USD;
+    if (typeof rate !== "number" || !Number.isFinite(rate) || rate <= 0) return null;
+
+    return { rate, amount: roundCurrency(gbpAmount * rate) };
+  } catch {
+    return null;
   }
 }
 

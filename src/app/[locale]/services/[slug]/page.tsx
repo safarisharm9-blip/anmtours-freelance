@@ -102,7 +102,7 @@ export default async function ServicePage({ params }: Props) {
       "@type": "Offer",
       url: serviceUrl,
       price: service.priceAdult,
-      priceCurrency: "USD",
+      priceCurrency: "GBP",
       availability: "https://schema.org/InStock",
     },
   };

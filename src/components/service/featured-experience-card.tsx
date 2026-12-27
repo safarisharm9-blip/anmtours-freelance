@@ -6,6 +6,7 @@ import { Clock, ChevronRight, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useWishlist } from "@/contexts/wishlist-context";
 import type { ServiceWithDetails } from "@/lib/services";
+import { formatGBP } from "@/lib/currency";
 
 type FeaturedExperienceCardProps = {
   service: ServiceWithDetails;
@@ -91,7 +92,7 @@ export function FeaturedExperienceCard({
               {startingFrom}
             </p>
             <p className="text-xl font-bold text-foreground">
-              ${Math.round(service.priceAdult)}
+              {formatGBP(service.priceAdult)}
             </p>
           </div>
           <Button
