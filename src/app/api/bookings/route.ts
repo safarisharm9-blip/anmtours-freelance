@@ -109,7 +109,7 @@ export async function POST(request: Request) {
       adults: adultsNum,
       children: childrenNum,
       total: totalNum,
-      currency: "GBP",
+      currency: "EUR",
       bookingStatus: "PENDING_PAYMENT",
       paymentStatus: "PENDING",
       paymentProvider: "MPGS",
@@ -170,7 +170,7 @@ export async function POST(request: Request) {
         sessionId: checkout.sessionId,
         checkoutScriptUrl: getMpgsCheckoutScriptUrl(),
         paymentCurrency: "USD",
-        displayAmountGBP: totalNum,
+        displayAmountEUR: totalNum,
         paymentAmount: usdQuote.amount,
         exchangeRate: usdQuote.rate,
       });
@@ -205,9 +205,9 @@ export async function POST(request: Request) {
   }
 }
 
-async function getUsdQuote(gbpAmount: number) {
+async function getUsdQuote(eurAmount: number) {
   try {
-    const response = await fetch("https://api.frankfurter.app/latest?from=GBP&to=USD", {
+    const response = await fetch("https://api.frankfurter.app/latest?from=EUR&to=USD", {
       cache: "no-store",
       signal: AbortSignal.timeout(5000),
     });
@@ -217,7 +217,7 @@ async function getUsdQuote(gbpAmount: number) {
     const rate = data.rates?.USD;
     if (typeof rate !== "number" || !Number.isFinite(rate) || rate <= 0) return null;
 
-    return { rate, amount: roundCurrency(gbpAmount * rate) };
+    return { rate, amount: roundCurrency(eurAmount * rate) };
   } catch {
     return null;
   }

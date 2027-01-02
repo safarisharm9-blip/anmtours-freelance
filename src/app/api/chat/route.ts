@@ -63,7 +63,7 @@ export async function POST(request: Request) {
                   /hotel|pickup|transfer|pick.?up/i.test(item)
               );
               return `${i + 1}. **${title}** (slug: ${s.slug})
-   - Price: £${s.priceAdult} per adult${s.priceKids ? `, £${s.priceKids} per child` : ""}
+   - Price: €${s.priceAdult} per adult${s.priceKids ? `, €${s.priceKids} per child` : ""}
    - Duration: ${s.duration || "N/A"}
    - Category: ${s.category || "N/A"}
    - Location: ${s.location || "Sharm El Sheikh"}

@@ -11,7 +11,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-import { formatGBP } from "@/lib/currency";
+import { formatEUR } from "@/lib/currency";
 import { SignInButton, useUser } from "@clerk/nextjs";
 import { useLocale, useTranslations } from "next-intl";
 
@@ -105,13 +105,13 @@ export function BookingSidebar({
         sessionId: string;
         checkoutScriptUrl: string;
         paymentCurrency: "USD";
-        displayAmountGBP: number;
+        displayAmountEUR: number;
         paymentAmount: number;
         exchangeRate: number;
       };
 
       const confirmed = window.confirm(
-        `Your total is ${formatGBP(checkout.displayAmountGBP, locale)}. The payment gateway will charge $${checkout.paymentAmount.toFixed(2)} USD (exchange rate: £1 = $${checkout.exchangeRate.toFixed(4)}). Continue to secure checkout?`
+        `Your total is ${formatEUR(checkout.displayAmountEUR, locale)}. The payment gateway will charge $${checkout.paymentAmount.toFixed(2)} USD (exchange rate: €1 = $${checkout.exchangeRate.toFixed(4)}). Continue to secure checkout?`
       );
       if (!confirmed) {
         setIsStartingPayment(false);
@@ -141,13 +141,13 @@ export function BookingSidebar({
         <p className="text-sm text-muted-foreground">
           From{" "}
           <span className="text-2xl font-bold text-foreground">
-            {formatGBP(Math.round(priceAdult))}
+            {formatEUR(Math.round(priceAdult))}
           </span>{" "}
           /{perPersonLabel}
         </p>
         {priceKids > 0 && (
           <p className="mt-1 text-xs text-muted-foreground">
-            Kids: {formatGBP(Math.round(priceKids))} /{perPersonLabel}
+            Kids: {formatEUR(Math.round(priceKids))} /{perPersonLabel}
           </p>
         )}
       </div>
@@ -273,18 +273,18 @@ export function BookingSidebar({
         {adults > 0 && (
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">
-              {formatGBP(Math.round(priceAdult))} x {adults} Adult{adults !== 1 ? "s" : ""}
+              {formatEUR(Math.round(priceAdult))} x {adults} Adult{adults !== 1 ? "s" : ""}
             </span>
-            <span>{formatGBP(adults * priceAdult)}</span>
+            <span>{formatEUR(adults * priceAdult)}</span>
           </div>
         )}
         {children > 0 && (
           <div className="flex justify-between text-sm">
             <span className="text-muted-foreground">
-              {formatGBP(Math.round(priceKids))} x {children} Child
+              {formatEUR(Math.round(priceKids))} x {children} Child
               {children !== 1 ? "ren" : ""}
             </span>
-            <span>{formatGBP(children * priceKids)}</span>
+            <span>{formatEUR(children * priceKids)}</span>
           </div>
         )}
         {/* <div className="flex justify-between text-sm">
@@ -293,7 +293,7 @@ export function BookingSidebar({
         </div> */}
         <div className="flex justify-between pt-2 text-base font-bold">
           <span>{totalLabel}</span>
-          <span>{formatGBP(total)}</span>
+          <span>{formatEUR(total)}</span>
         </div>
       </div>
       {isSignedIn ? (

@@ -1,7 +1,7 @@
 import { ChevronRight, Compass, MapPin, Waves } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { getServices } from "@/lib/services";
-import { ServicesCarousel } from "./services-carousel";
+import { ServicesGrid } from "./services-grid";
 
 type ServicesSectionProps = {
   locale: string;
@@ -126,7 +126,7 @@ export async function ServicesSection({
                   </div>
 
                   <div className="relative px-6 py-6 md:px-12 md:py-8">
-                    <ServicesCarousel
+                    <ServicesGrid
                       services={location.services}
                       locale={locale}
                       startingFrom={startingFrom}

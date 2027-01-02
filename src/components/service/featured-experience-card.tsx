@@ -6,7 +6,7 @@ import { Clock, ChevronRight, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useWishlist } from "@/contexts/wishlist-context";
 import type { ServiceWithDetails } from "@/lib/services";
-import { formatGBP } from "@/lib/currency";
+import { formatEUR } from "@/lib/currency";
 
 type FeaturedExperienceCardProps = {
   service: ServiceWithDetails;
@@ -27,7 +27,7 @@ export function FeaturedExperienceCard({
   const title = detail?.title ?? "Untitled";
 
   return (
-    <div className="group flex min-w-0 shrink-0 flex-col overflow-hidden rounded-xl bg-white shadow-md transition-shadow hover:shadow-lg">
+    <div className="group flex min-w-0 flex-col overflow-hidden rounded-xl bg-white shadow-md transition-shadow hover:shadow-lg">
       {/* Image area */}
       <Link href={`/services/${service.slug}`} className="relative block aspect-[4/3] overflow-hidden">
         {service.coverImage ? (
@@ -92,7 +92,7 @@ export function FeaturedExperienceCard({
               {startingFrom}
             </p>
             <p className="text-xl font-bold text-foreground">
-              {formatGBP(service.priceAdult)}
+              {formatEUR(service.priceAdult)}
             </p>
           </div>
           <Button

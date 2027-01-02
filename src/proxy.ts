@@ -5,13 +5,21 @@ import { routing } from "./i18n/routing";
 
 const intlMiddleware = createIntlMiddleware(routing);
 
-export default clerkMiddleware((auth, req) => {
-  // Skip intl for API routes - they must stay at /api/... (no locale prefix)
-  if (req.nextUrl.pathname.startsWith("/api/")) {
-    return NextResponse.next();
+export default clerkMiddleware(
+  (auth, req) => {
+    const { pathname } = req.nextUrl;
+    if (pathname === "/") {
+      return NextResponse.redirect(new URL(`/${routing.defaultLocale}`, req.url));
+    }
+
+    // Skip intl for API routes - they must stay at /api/... (no locale prefix)
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.next();
+    }
+
+    return intlMiddleware(req);
   }
-  return intlMiddleware(req);
-});
+);
 
 export const config = {
   // Match pages and API routes so Clerk's auth() is available wherever it is used.

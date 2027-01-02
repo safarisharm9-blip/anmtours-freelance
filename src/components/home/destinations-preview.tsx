@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { Link } from "@/i18n/navigation";
 import { ChevronRight } from "lucide-react";
 import { getServiceDetailForLocale, type ServiceWithDetails } from "@/lib/services";
-import { formatGBP } from "@/lib/currency";
+import { formatEUR } from "@/lib/currency";
 
 type DestinationsPreviewProps = {
   services: ServiceWithDetails[];
@@ -102,7 +102,7 @@ export function DestinationsPreview({
                     </h3>
                     <p className="mt-1 text-sm text-muted-foreground">{location}</p>
                     <p className="mt-2 text-base font-bold text-foreground">
-                      {startingFrom} {formatGBP(service.priceAdult)}
+                      {startingFrom} {formatEUR(service.priceAdult)}
                     </p>
                   </div>
                 </Link>
