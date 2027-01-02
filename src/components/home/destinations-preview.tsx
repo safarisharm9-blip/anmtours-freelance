@@ -65,7 +65,7 @@ export function DestinationsPreview({
             visible: { transition: { staggerChildren: 0.1 } },
           }}
         >
-          {services.map((service, i) => {
+          {services.map((service) => {
             const title = getTitle(service);
             const location = service.location ?? "—";
             return (
@@ -78,7 +78,7 @@ export function DestinationsPreview({
               >
                 <Link
                   href={`/services/${service.slug}`}
-                  className="group overflow-hidden rounded-xl border bg-card shadow-sm transition-all hover:shadow-md"
+                  className="group overflow-hidden rounded-xl border border-[#D8D3C8] bg-card shadow-[0_8px_24px_rgba(48,63,60,0.07)] transition-all hover:border-teal-200 hover:shadow-[0_12px_30px_rgba(48,63,60,0.12)]"
                 >
                   <div className="relative aspect-[4/3] bg-muted">
                     {service.coverImage ? (

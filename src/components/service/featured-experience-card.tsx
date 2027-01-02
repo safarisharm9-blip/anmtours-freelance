@@ -27,7 +27,7 @@ export function FeaturedExperienceCard({
   const title = detail?.title ?? "Untitled";
 
   return (
-    <div className="group flex min-w-0 flex-col overflow-hidden rounded-xl bg-white shadow-md transition-shadow hover:shadow-lg">
+    <div className="group flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#D8D3C8] bg-card shadow-[0_8px_24px_rgba(48,63,60,0.07)] transition-all hover:border-teal-200 hover:shadow-[0_12px_30px_rgba(48,63,60,0.12)]">
       {/* Image area */}
       <Link href={`/services/${service.slug}`} className="relative block aspect-[4/3] overflow-hidden">
         {service.coverImage ? (

@@ -24,9 +24,9 @@ export async function ServicesSection({
       key: "sharm-elsheikh",
       title: "Sharm El Sheikh",
       subtitle: "Red Sea escapes, desert adventures, and iconic snorkeling trips.",
-      accent: "from-cyan-500/15 via-sky-500/10 to-transparent",
+      accent: "from-[#EBF7F8] to-[#FBF9F5]",
       badgeClass:
-        "border-cyan-200 bg-cyan-500/10 text-cyan-700 dark:border-cyan-900 dark:text-cyan-300",
+        "border-teal-200 bg-white/70 text-teal-800 dark:border-cyan-900 dark:text-cyan-300",
       icon: Waves,
       services: services.filter(
         (item) => item.serviceLocation === "sharm-elsheikh"
@@ -36,9 +36,9 @@ export async function ServicesSection({
       key: "hurghada",
       title: "Hurghada",
       subtitle: "Island hopping, glassy waters, and easy-going coastal getaways.",
-      accent: "from-amber-500/15 via-orange-500/10 to-transparent",
+      accent: "from-[#FBF9F5] to-[#EBF7F8]",
       badgeClass:
-        "border-amber-200 bg-amber-500/10 text-amber-700 dark:border-amber-900 dark:text-amber-300",
+        "border-amber-200 bg-white/70 text-amber-800 dark:border-amber-900 dark:text-amber-300",
       icon: Compass,
       services: services.filter((item) => item.serviceLocation === "hurghada"),
     },
@@ -46,7 +46,7 @@ export async function ServicesSection({
 
   if (featuredLocations.length === 0) {
     return (
-      <section className="bg-muted/30 py-16">
+      <section className="bg-background py-16">
         <div className="container mx-auto px-4">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-medium uppercase tracking-wider text-teal-600">
@@ -63,7 +63,7 @@ export async function ServicesSection({
   }
 
   return (
-    <section className="bg-muted/30 py-16">
+    <section className="bg-background py-16">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-7xl">
           {/* Section header */}
@@ -92,10 +92,10 @@ export async function ServicesSection({
               return (
                 <div
                   key={location.key}
-                  className="overflow-hidden rounded-[2rem] border border-border/60 bg-background shadow-sm"
+                  className={`overflow-hidden rounded-[2rem] border border-[#D9E4E0] bg-gradient-to-br ${location.accent} shadow-[0_12px_36px_rgba(48,63,60,0.06)]`}
                 >
                   <div
-                    className={`bg-gradient-to-r ${location.accent} px-6 py-6 sm:px-8`}
+                    className="px-6 py-6 sm:px-8"
                   >
                     <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                       <div className="space-y-3">
