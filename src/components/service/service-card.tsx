@@ -29,7 +29,7 @@ export function ServiceCard({
     description.length > 120 ? `${description.slice(0, 120)}...` : description;
 
   return (
-    <Card className="overflow-hidden transition-shadow hover:shadow-lg">
+    <Card className="overflow-hidden border-[#D8D3C8] bg-card shadow-[0_8px_24px_rgba(48,63,60,0.07)] transition-shadow hover:border-teal-200 hover:shadow-[0_12px_30px_rgba(48,63,60,0.12)]">
       <Link href={`/services/${service.slug}`}>
         <div className="relative aspect-[4/3] overflow-hidden bg-muted">
           {service.coverImage ? (
