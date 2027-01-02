@@ -217,7 +217,7 @@ export function AddServiceForm() {
                 name="priceAdult"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Price (Adult, GBP £)</FormLabel>
+                    <FormLabel>Price (Adult, EUR €)</FormLabel>
                     <FormControl>
                       <Input
                         type="number"
@@ -235,7 +235,7 @@ export function AddServiceForm() {
                 name="priceKids"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Price (Kids, GBP £)</FormLabel>
+                    <FormLabel>Price (Kids, EUR €)</FormLabel>
                     <FormControl>
                       <Input
                         type="number"

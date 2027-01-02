@@ -194,7 +194,7 @@ function getServiceTitle(details: unknown) {
 }
 
 function formatMoney(amount: number, _currency: string) {
-  return `£${new Intl.NumberFormat("en-GB", { maximumFractionDigits: 2 }).format(amount)}`;
+  return `€${new Intl.NumberFormat("en-GB", { maximumFractionDigits: 2 }).format(amount)}`;
 }
 
 function formatDate(date: Date) {

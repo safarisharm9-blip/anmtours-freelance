@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { MapPin, Clock, Heart } from "lucide-react";
 import { useWishlist } from "@/contexts/wishlist-context";
 import type { ServiceWithDetails } from "@/lib/services";
-import { formatGBP } from "@/lib/currency";
+import { formatEUR } from "@/lib/currency";
 
 type ServiceCardProps = {
   service: ServiceWithDetails;
@@ -77,7 +77,7 @@ export function ServiceCard({
       </CardContent>
       <CardFooter className="flex items-center justify-between border-t pt-4">
         <div>
-          <span className="text-2xl font-bold">{formatGBP(service.priceAdult)}</span>
+          <span className="text-2xl font-bold">{formatEUR(service.priceAdult)}</span>
           <span className="ml-1 text-sm text-muted-foreground">{from}</span>
         </div>
         <div className="flex items-center gap-2">
